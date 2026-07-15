@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FizzBuzz Visualizer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>✨ FizzBuzz Visualizer ✨</h1>
+
+        <p class="subtitle">
+            Numbers from 1–30 with colorful FizzBuzz effects.
+        </p>
+
+        <button id="animateBtn">
+            Play Animation
+        </button>
+
+        <div class="grid">
+
+            {% for item in results %}
+
+            <div class="card {{ item.class }}">
+                <span class="number">{{ item.number }}</span>
+                <span class="text">{{ item.text }}</span>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
